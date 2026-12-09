@@ -1,0 +1,7 @@
+B3.2 — Matikan server FastAPI saat menunggu
+- Server dimatikan (proses fastapi dihentikan).
+- curl http://127.0.0.1:8000/ -> sambungan ditolak (rc=7, connection refused).
+- Di halaman /ringkas, fetch yang gagal masuk ke blok catch dan menampilkan
+  pesan galat "Gagal meringkas. Coba lagi." (lihat web/app/ringkas/page.js).
+- Server dinyalakan lagi: GET / mengembalikan {"pesan":"API Ringkas berjalan",
+  "mode":"tiruan","model":"llama3.2:1b"} HTTP 200.
