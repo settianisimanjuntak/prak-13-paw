@@ -1,0 +1,11 @@
+B3.1 — Halaman web/app/ringkas/page.js
+- npm run build berhasil: rute /ringkas 1.32 kB, /saran 1.36 kB.
+- GET http://127.0.0.1:3000/ringkas -> HTTP 200, berisi "Ringkas pengumuman".
+- Fitur di page.js: textarea; tombol Ringkas disabled saat memuat dan saat
+  teks < 50 karakter; teks status "Meringkas… perkiraan waktu sekitar 5 detik.";
+  tombol Batal memakai AbortController (membatalkan fetch); hasil berlabel
+  "Dibuat AI" dalam textarea yang bisa diedit; pesan galat untuk 502/422/429;
+  tombol umpan balik Berguna / Tidak berguna -> POST /umpan-balik.
+- Label "Dibuat AI" dan tombol Batal hanya muncul saat ada hasil / saat memuat
+  (dirender di klien), jadi tidak terlihat di HTML hasil curl; kodenya ada di
+  web/app/ringkas/page.js.
