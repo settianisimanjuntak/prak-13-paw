@@ -1,0 +1,8 @@
+B2.2 — Uji di /docs dengan teks terlalu pendek
+Perintah:
+  curl -X POST http://127.0.0.1:8000/ringkas -H 'Content-Type: application/json' -d '{"teks":"pendek"}'
+Hasil:
+  HTTP 422
+  {"detail":[{"type":"string_too_short","loc":["body","teks"],"msg":"String should have at least 50 characters","input":"pendek","ctx":{"min_length":50}}]}
+Artinya: 422 berasal dari validasi Pydantic model TeksIn (teks minimal 50 karakter),
+bukan dari model AI. Endpoint menolak sebelum memanggil model sama sekali.
