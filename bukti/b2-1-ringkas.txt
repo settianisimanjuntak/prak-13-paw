@@ -1,0 +1,21 @@
+B2.1 — Ringkas pengumuman ITERA sungguhan dengan Ollama (llama3.2:1b)
+Server: Ollama 0.40.21 di http://localhost:11434, model llama3.2:1b (1,3 GB).
+API: LLM_MODE=sungguhan, LLM_BASE_URL=http://localhost:11434/v1.
+Teks yang diringkas (pengumuman ITERA sungguhan, itera.ac.id, 31 Maret 2026):
+  "Institut Teknologi Sumatera (ITERA) menerima 2.142 calon mahasiswa baru
+   melalui jalur SNBP yang diumumkan pada Selasa, 31 Maret 2026, pukul 15.00
+   WIB. Jumlah tersebut merupakan hasil seleksi dari 11.655 siswa yang
+   mendaftar ... 970 orang merupakan pendaftar program KIP Kuliah ... pendaftaran
+   ulang secara daring pada 1-30 April 2026 melalui laman dim.itera.ac.id ...
+   SNBT pendaftaran 25 Maret hingga 7 April 2026 dan UTBK 21-30 April 2026."
+Hasil: HTTP 200 (40 detik, model berjalan di CPU)
+  {"poin":["ITERA menerima 2.142 calon mahasiswa baru melalui SNBP.",
+   "Jumlah calon mahasiswa yang diterima 970.",
+   "Kesempatan untuk SNBT dan UTBK masih ada."],"kategori":"akademik"}
+Catatan jujur: poin ke-2 kurang tepat — angka 970 adalah pendaftar KIP Kuliah,
+bukan jumlah yang diterima. Inilah alasan hasil AI selalu berlabel "Dibuat AI"
+dan bisa diedit sebelum dipakai.
+Percobaan pertama sebelum prompt diperbaiki: model membalas
+{"poin": "970", "kategori": "pendaftar program KIP Kuliah"} sehingga endpoint
+membalas 502 "Jawaban AI tidak sesuai format". Prompt sistem lalu ditambah
+contoh JSON dan response_format json_object, setelah itu model membalas valid.
