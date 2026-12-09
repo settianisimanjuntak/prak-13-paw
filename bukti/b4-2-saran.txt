@@ -1,0 +1,14 @@
+B4.2 — POST /saran-kategori
+Mode tiruan:
+  Pantai Mutun -> HTTP 200
+  {"kategori":"Pantai","keyakinan":0.9,"alasan":"Judul atau deskripsi menyebut pantai.","perlu_verifikasi_manual":false}
+Mode sungguhan (Ollama llama3.2:1b):
+  Pantai Mutun -> HTTP 200
+  {"kategori":"Pantai","keyakinan":0.8,"alasan":"Pantai berpasir putih di Pesawaran dengan air jernih, cocok untuk berenang dan snorkeling.","perlu_verifikasi_manual":false}
+Catatan: percobaan awal mode sungguhan mengembalikan 502 karena bug di kode
+saya — SaranOut mewajibkan perlu_verifikasi_manual padahal model hanya
+mengembalikan tiga kunci. Diperbaiki dengan memberi nilai bawaan False pada
+perlu_verifikasi_manual (server yang mengisinya dari keyakinan), lalu uji
+berhasil 200.
+Kunci API hanya di .env (LLM_API_KEY, kosong untuk Ollama lokal); keluaran
+divalidasi Pydantic menjadi SaranOut.
