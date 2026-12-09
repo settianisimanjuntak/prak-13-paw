@@ -1,0 +1,6 @@
+body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 640px; padding: 0 1rem; color: #1d1917; }
+textarea, input { width: 100%; padding: 0.6rem; font: inherit; margin: 0.4rem 0; }
+button { padding: 0.6rem 1.2rem; font: inherit; margin-right: 0.5rem; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+.badge { display: inline-block; background: #fef3c7; border: 1px solid #d4af37; padding: 0.1rem 0.5rem; border-radius: 999px; font-size: 0.85rem; }
+.galat { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 0.6rem; }
